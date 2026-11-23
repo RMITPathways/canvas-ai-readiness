@@ -117,11 +117,11 @@
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>R - Request <span>(What specifically do you want it to do?)</span></label>
-                <textarea id="r-input" rows="2" placeholder="e.g., Help me practice using English past, present, and future tenses."></textarea>
+                <textarea id="r-input" rows="2" placeholder="e.g., Help me learn verb forms for describing the past."></textarea>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>E - Examples <span>(Give a detail or context to guide it)</span></label>
-                <textarea id="e-input" rows="2" placeholder="e.g., Give a clear example sentence for each tense to show how it is used."></textarea>
+                <textarea id="e-input" rows="2" placeholder="e.g., Include examples like: 'I had just finished dinner when you called.'"></textarea>
             </div>
         </div>
         
@@ -129,15 +129,15 @@
         <div>
             <div class="input-group">
                 <label>A - Adjustments <span>(What rules must it follow?)</span></label>
-                <textarea id="a-input" rows="2" placeholder="e.g., Make sure all writing, vocabulary, and grammar remain at or below a B2 reading level."></textarea>
+                <textarea id="a-input" rows="2" placeholder="e.g., Focus on how past simple and past perfect are used together."></textarea>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>T - Type of output <span>(How should the final answer look?)</span></label>
-                <textarea id="t-input" rows="2" placeholder="e.g., Give basic explanations followed by a short set of quiz-style practice questions."></textarea>
+                <textarea id="t-input" rows="2" placeholder="e.g., Give simple explanations and use a table to organise the rules."></textarea>
             </div>
             <div class="input-group" style="margin-top: 10px;">
                 <label>E - Extras <span>(Are there any extra instructions?)</span></label>
-                <textarea id="ex-input" rows="2" placeholder="e.g., Finish by asking if I need more support or additional questions."></textarea>
+                <textarea id="ex-input" rows="2" placeholder="e.g., Give me 5 practice questions using multiple-choice and gap-fills."></textarea>
             </div>
         </div>
     </div>
@@ -169,12 +169,12 @@
 
         let finalPrompt = [];
 
-        if (c) finalPrompt.push(`${c}\n`);
-        if (r) finalPrompt.push(`**Task:**\n${r}`);
-        if (e) finalPrompt.push(`**Context & Examples:**\n- ${e}`);
-        if (a) finalPrompt.push(`**Constraints:**\n- ${a}`);
-        if (t) finalPrompt.push(`**Output Format:**\n- ${t}`);
-        if (ex) finalPrompt.push(`**Additional Instructions:**\n- ${ex}`);
+        if (c) finalPrompt.push(`**Character:** ${c}`);
+        if (r) finalPrompt.push(`**Request:** ${r}`);
+        if (e) finalPrompt.push(`**Examples:** ${e}`);
+        if (a) finalPrompt.push(`**Adjustments:** ${a}`);
+        if (t) finalPrompt.push(`**Type of Output:** ${t}`);
+        if (ex) finalPrompt.push(`**Extras:** ${ex}`);
 
         document.getElementById('final-output').value = finalPrompt.join('\n\n');
         document.getElementById('copy-status').style.display = 'none';
